@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Données et modèles lourds
+data/
+models/
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Audio et fichiers temporaires
+*.wav
+*.mp3
+.ipynb_checkpoints/
+.env
