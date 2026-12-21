@@ -1,0 +1,31 @@
+{
+  "mts_test1": {
+    "rouge1": 0.2429,
+    "rouge2": 0.0858,
+    "rougeL": 0.1774
+  },
+  "mts_test2": {
+    "rouge1": 0.2298,
+    "rouge2": 0.07,
+    "rougeL": 0.1641
+  },
+  "aci_test1": {
+    "rouge1": 0.3424,
+    "rouge2": 0.1302,
+    "rougeL": 0.1939
+  },
+  "aci_test2": {
+    "rouge1": 0.3393,
+    "rouge2": 0.1389,
+    "rougeL": 0.2015
+  },
+  "aci_test3": {
+    "rouge1": 0.3434,
+    "rouge2": 0.1361,
+    "rougeL": 0.1982
+  },
+  "params": {
+    "N_MTS": 200,
+    "N_ACI": 2000
+  }
+}
