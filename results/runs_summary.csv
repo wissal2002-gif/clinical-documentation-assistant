@@ -1,0 +1,13 @@
+run,model,lr,epochs_prévus,seed,epochs_faits,best_rougeL,best_rougeL_epoch,min_val_loss,min_val_loss_epoch,final_val_loss,final_train_loss
+flan-t5-base_lr0.0003_ep5_seed42,flan-t5-base,0.0003,5,42,5,0.3373,5.0,1.923,3,1.964,1.251
+flan-t5-small_lr0.0001_ep5_seed42,flan-t5-small,0.0001,5,42,4,0.2403,2.0,2.33,4,2.33,2.398
+flan-t5-small_lr0.0001_seed42,flan-t5-small,0.0001,5 (ancien nom),42,4,0.2408,2.0,2.329,4,2.329,2.397
+flan-t5-small_lr0.0003_ep5_seed42,flan-t5-small,0.0003,5,42,4,0.2791,2.0,2.242,4,2.242,2.028
+flan-t5-small_lr0.0003_seed42,flan-t5-small,0.0003,5 (ancien nom),42,5,0.2768,5.0,2.236,5,2.236,1.937
+flan-t5-small_lr0.001_ep5_seed42,flan-t5-small,0.001,5,42,5,0.3103,4.0,2.215,3,2.265,1.433
+flan-t5-small_lr0.001_ep5_seed43,flan-t5-small,0.001,5,43,5,0.3046,5.0,2.216,3,2.266,1.453
+flan-t5-small_lr0.001_ep5_seed44,flan-t5-small,0.001,5,44,5,0.3088,5.0,2.207,3,2.269,1.439
+flan-t5-small_lr0.001_ep8_seed42,flan-t5-small,0.001,8,42,8,0.3047,7.0,2.234,4,2.447,1.027
+flan-t5-small_lr0.001_seed42,flan-t5-small,0.001,5 (ancien nom),42,5,0.3087,5.0,2.226,3,2.272,1.437
+flan-t5-small_lr0.002_ep8_seed42,flan-t5-small,0.002,8,42,8,0.3066,7.0,2.311,3,2.805,0.704
+flan_t5_small_run1,flan_t5_small_run1,,5 (ancien nom),,5,,,2.237,5,2.237,1.937

@@ -1,0 +1,11 @@
+{
+  "scores_par_graine": {
+    "42": 0.3103,
+    "43": 0.3046,
+    "44": 0.3088
+  },
+  "n_graines": 3,
+  "mean": 0.3079,
+  "std_ddof1": 0.003,
+  "note": "flan-t5-small, lr=1e-3, 5 epochs, ROUGE-L validation en d\u00e9codage glouton"
+}
