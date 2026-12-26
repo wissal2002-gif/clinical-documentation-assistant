@@ -1,0 +1,8 @@
+{
+  "roberta-base_lr2e-05_seed42 (d\u00e9j\u00e0 fait)": 0.8077,
+  "roberta-base_lr1e-05_seed42": 0.7951,
+  "roberta-base_lr5e-05_seed42": 0.8159,
+  "distilroberta-base_lr2e-05_seed42": 0.7962,
+  "roberta-base_lr2e-05_seed43": 0.8094,
+  "roberta-base_lr2e-05_seed44": 0.8007
+}
