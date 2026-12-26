@@ -1,0 +1,22 @@
+{
+  "small_seed42|mts_test1": {
+    "rouge1": 0.3814,
+    "rouge2": 0.1727,
+    "rougeL": 0.3211
+  },
+  "small_seed42|mts_test2": {
+    "rouge1": 0.3802,
+    "rouge2": 0.1612,
+    "rougeL": 0.3098
+  },
+  "base_seed42|mts_test1": {
+    "rouge1": 0.4237,
+    "rouge2": 0.1818,
+    "rougeL": 0.3548
+  },
+  "base_seed42|mts_test2": {
+    "rouge1": 0.4193,
+    "rouge2": 0.1859,
+    "rougeL": 0.3392
+  }
+}

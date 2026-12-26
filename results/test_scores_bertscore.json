@@ -1,0 +1,8 @@
+{
+  "baseline|mts_test1": 0.8632,
+  "small_seed42|mts_test1": 0.8979,
+  "base_seed42|mts_test1": 0.9048,
+  "baseline|mts_test2": 0.862,
+  "small_seed42|mts_test2": 0.8986,
+  "base_seed42|mts_test2": 0.9043
+}

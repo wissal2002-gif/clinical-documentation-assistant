@@ -1,0 +1,178 @@
+id,header,ref,pred,dialogue,genre_inverse,age_ou_chiffre_faux,detail_invente,omission,contradiction,autre,commentaire
+18,ASSESSMENT,1.  Hypertension. 2.  Hypercholesterolemia. 3.  Osteoarthritis. 4.  Fatigue.,"Hypertension, hypercholesterolemia, and osteoarthritis.","Patient: I am always tired, I don't know what to do.
+Doctor: Yeah, your fatigue can be due to so many reasons. You have many underlying conditions. You have hypertension, high cholesterol, and osteoarthritis. All this can add up and lead to fatigue. I think you need to really take care of your health.",,,,,,,
+170,GENHX,"This 37y/o LHM was seen one month prior to this presentation for HA, nausea and vomiting. Gastrointestinal evaluation at that time showed no evidence of bowel obstruction and he was released home. These symptoms had been recurrent since onset. At presentation he complained of mild blurred vision (OU), difficulty concentrating and HA which worsened upon sitting up. The headaches were especially noticeable in the early morning. He described them as non-throbbing headaches. They begin in the bifrontal region and radiate posteriorly. They occurred up to 6 times/day. The HA improved with lying down or dropping the head down between the knees towards the floor. The headaches were associated with blurred vision, nausea,vomiting, photophobia, and phonophobia. He denied any scotomata or positive visual phenomena. He denies any weakness, numbness, tingling, dysarthria or diplopia. His weight has fluctuated from 163# to 148# over the past 3 months and at present he weighs 154#. His appetite has been especially poor in the past month.","The patient is a 37-year-old left-handed male who was seen one month ago for headaches, nausea, vomiting, and dysphagia. His exams from that time showed no evidence of bowel obstruction and he was released home. He has had the same symptoms on and off since that time. He is seeing things blurred and having difficulty concentrating. His headaches are worse when sitting up. He notices them first thing in the morning. They are dull, constant, and feel like they are wrapped in a tight band. They usually start on the forehead and go to the back. They occur six times a day. Lying down or putting his head between his knees helps. He also has blurry vision, nausea and vomiting. His weight has been going up and down over the past three months. He was a 93-years-old male who knew it was 188 pounds at that point. Today, his weight is 155 pounds. His eating habits have been bad. He does not feel like he is eating anymore. He says he has lost his appetite.","Doctor: Hello nurse, who do we have here today?
+Guest_clinician: This is a thirty-seven-year-old, left-handed male. He visited us one month ago for headaches, nausea, and vomiting. His exams from that time showed no evidence of bowel obstruction and he was released home.
+Doctor: Was there any improvement after your discharge, sir?
+Patient: No, I had the same symptoms on and off after that. 
+Doctor: What problems are you facing now?
+Patient: I am seeing things blurred and having difficulty concentrating. My headaches are worse when sitting up. I notice them first thing in the morning. 
+Doctor: How would you describe your headaches? 
+Patient: They're dull, constant, and it feels like as if my head is wrapped in a tight band. 
+Doctor: Your headache starts from which part of your head? 
+Patient: It normally starts on the forehead and then it kind of goes to the back. It happens like six times a day. Lying down or putting my head down between my knees helps.
+Doctor: What else do you feel along with your headaches? 
+Patient: Like I told the Nurse here before, I get blurry eyesight, nausea and there is vomiting. Any kind of bright light hurts. I'm just afraid of loud sounds. 
+Guest_clinician: I discussed with him about any blind spots, positive visual phenomena, weakness, numbness, tingling or double vision or any speech disorder, but he denies everything.
+Doctor: How about your weight? 
+Patient: It has been going up and down like for over past three months. I was one hundred and sixty three and then I know it was one hundred and forty eight at a point. 
+Guest_clinician: Today his weight is one hundred and fifty four pounds.
+Doctor: How are you eating habits in the last, let's say, one month? 
+Patient: It has been bad. I don't feel like eating anymore. Looks like I have lost my appetite.",,,,,,,
+107,GENHX,"This is a 56-year-old white male who has been complaining of having had a lump in the chest for the past year or so and it has been getting larger and tender according to the patient.  It is tender on palpation and also he feels like, when he takes a deep breath also, it hurts.",The patient is a 56-year-old white male who presents for evaluation of a large ol' lump in his left chest. It has been there for at least a year. It is causing him some tenderness and pain when he takes deep breaths. The lump has grown in size.,"Doctor: Hi, I'm the doctor that'll be treating you today. 
+Patient: Hiya. Sounds good. 
+Doctor: What's bringing you in? 
+Patient: A big ol lump in my chest. 
+Doctor: How long since you first noticed it? 
+Patient: It's been there for at least a year. 
+Doctor: Where on your chest? 
+Patient: On the left side.
+Doctor: Is it causing you pain? 
+Patient: Um kind of it. It's gotten a lot more tender, and it hurts when I take deep breaths.
+Doctor: Has it grown in size? 
+Patient: It has. 
+Doctor: And just to confirm what is in your chart, can you confirm your age, race, and gender.
+Patient: Sure, I am a 56-year-old white man.",,,,,,,
+98,GENHX,CORONARY RISK FACTORS: History of hypertension.  No history of diabetes mellitus.  Nonsmoker.  Cholesterol status is borderline elevated.  No history of established coronary artery disease.  Family history noncontributory.,"He has a history of hypertension. He has no family history of heart disease, diabetes, hypertension, or coronary artery disease.","Doctor: Do you have any personal history of heart disease or diabetes? 
+Patient: No, but I do have high blood pressure.  
+Doctor: Any family history of heart disease, diabetes or hypertension? 
+Patient: No, none that I know of. 
+Doctor: Your bloodwork came back with borderline elevated cholesterol levels. I would like to just keep any eye on this for now. Let's have you come back in one month. We will check your cholesterol levels again.",,,,,,,
+177,GENHX,"This is a 55-year-old female with a history of stroke, who presents today for followup of frequency and urgency with urge incontinence.  This has been progressively worsening, and previously on VESIcare with no improvement.  She continues to take Enablex 50 mg and has not noted any improvement of her symptoms.  The nursing home did not do a voiding diary.  She is accompanied by her power of attorney.  No dysuria, gross hematuria, fever or chills.  No bowel issues and does use several Depends a day. Recent urodynamics in April 2008, here in the office, revealed significant detrusor instability with involuntary urinary incontinence and low bladder volumes, and cystoscopy was unremarkable.","The patient is a 55-year-old female who has a history of stroke. The patient states that she has an urge to use the bathroom all the time. She has had a problem with this recently. She is on VESIcare, but it has not improved. Her current VEP is Enablex. The nursing home has not done a voiding diary. She denies any blood in the urine, pain with urination, fever, chills, or dysuria. She does have several pairs of Depends a day, and her urodynamics from April 2008 showed significant detrusor instability with involuntary urinary incontinence and low bladder volumes. The cystoscopy was unremarkable.","Doctor: Good afternoon, and who is this with you today? 
+Patient: This is my power of attorney, doctor. 
+Doctor: Do you have any major medical conditions that I should know about, ma'am? 
+Patient: Well, I'm fifty five, and I've had a stroke. 
+Doctor: Okay, thank you. So, what brings you in for a visit today?
+Patient: I have the urge to use the bathroom all the time. 
+Doctor: Do you ever pee on yourself because of this? 
+Patient: I have. 
+Doctor: Has this problem been getting worse? 
+Patient: Yes, it has been recently. 
+Doctor: What medications have you taken for this? 
+Patient: I've had VESIcare, but it hasn't improved yet. I'm taking Enablex right now. 
+Doctor: Have you had any improvement with that? 
+Patient: No, not yet. 
+Doctor: Has the nursing home done a voiding diary? 
+Patient: No, they haven't done that either. 
+Doctor: Are you having any blood in the urine, or pain with urination? 
+Patient: No, thankfully I'm not. 
+Doctor: How about fever or chills?
+Patient: No, none of that either? 
+Doctor: What about bowel issues? 
+Patient: No, but I go through several pairs of Depends a day. 
+Doctor: Okay, and I'm looking at the results of your urodynamics from April of two thousand eight, which we did in the office. 
+Patient: What does that show, doctor? 
+Doctor: Well, it shows significant detrusor instability with involuntary urinary incontinence and low bladder volumes, and the cystoscopy was unremarkable, which is good.",,,,,,,
+182,ALLERGY,No known drug allergies.,None.,"Guest_clinician: Does the patient have any drug allergies? 
+Doctor: None that I'm aware of. Let me check his chart again to confirm.  
+Guest_clinician: Thanks. 
+Doctor: Yeah, it looks like he's not allergic to anything.",,,,,,,
+5,FAM/SOCHX,Reviewed and remained unchanged.,Noncontributory.,"Doctor: It is good to see you again. How have you been?
+Patient: It is good to see you too. I have been good. 
+Doctor: Have anything changes to your medical history or social history since the last time I saw you? 
+Patient: No. No changes.",,,,,,,
+146,GENHX,"The patient is a 5-year, 5-month-old male who sustained a both-bone forearm fracture in September 2007.  The fracture healed uneventfully, but then the patient subsequently suffered a refracture one month ago.  The patient had shortening in arms, noted in both bones.  The parents opted for surgical stabilization with nailing.  This was performed one month ago on return visit.  His ulnar nail was quite prominent underneath the skin.  It was decided to remove the ulnar nail early and place the patient in another cast for 3 weeks. Risks and benefits of the surgery were discussed with the mother.  Risk of surgery incudes risks of anesthesia, infection, bleeding, changes in sensation in most of the extremity, need for longer casting.  All questions were answered and mother agreed to above plan.","The patient is a 5-1/2-year-old male who sustained a fracture in his forearm in September 2007. The fracture healed well. The patient subsequently rebroke it about a month ago. There was a prominent ulnar nail prominently visible under the skin. Surgery was performed about one month ago to remove the nail. After that, the patient was placed back in a cast for approximately three weeks. Risks and benefits of surgery were discussed. The risks of surgery include the risk of anesthesia, infection, bleeding, changes in sensation in most of the extremity, and need for longer casting. All questions were answered and the mother agreed to the above plan.","Doctor: Good morning, young man. Is this your mother?
+Patient: Yes, doctor.
+Doctor: Good, nice to mee you. Can you tell me more about your son, please? 
+Guest_family: Good morning to you too, doctor. Well, he's about five and a half now, and he broke both the bones in his forearm in September of two thousand seven. 
+Doctor: How did the fracture heal? Generally, children heal very well. 
+Guest_family: Well, yes, until he also rebroke it about a month ago. 
+Doctor: Yes, I see now, there's an ulnar nail pretty prominently visible under the skin, did he have surgery for this? 
+Guest_family: Yes, about a month ago now. Should we remove the nail?
+Doctor: We'll have to, even though its early.
+Guest_family: What will we do after the nail is removed? 
+Doctor: After that, we'll put him back in a cast for about another three weeks. We'll evaluate him and see how he's doing.  
+Guest_family: Okay. What are the risks of infection for this surgery?
+Doctor: The risk of infection is overall very low, honestly its less than one percent. We use antibiotics to control for infection the entire time. Other risks include bleeding, changes in sensation in most of the extremity, or need for longer casting. I would not worry too much about these risks. I have not seen anything bad happen before.
+Guest_family_1: Will he be asleep for the surgery?
+Doctor: Yes, he won't feel a thing.",,,,,,,
+12,FAM/SOCHX,"He is a tobacco user.  He does not drink.  He lives alone, but has family and social support to look on him.","The patient lives alone, but is able to count on family and friends to support her. She does smoke, but does not drink.","Doctor: What's your living situation like? 
+Patient: I uh live alone, but I can count on my family and friends to keep me company. 
+Doctor: Do they serve as a good support system for you? 
+Patient: Yeah, I'd say so. 
+Doctor: And as for drinking and drugs, do you drink or use tobacco products? 
+Patient: I smoke, but I don't drink. 
+Doctor: You know smoking is bad for you, right? 
+Patient: Yeah, yeah. I've heard this talk one too many times. I'll try to quit eventually.",,,,,,,
+152,GENHX,"XYZ was seen by Dr. ABC for an FCR tendinitis.  We do not have his reports, but by history she has had two cortisone shots.  She plays musical instruments, and it does bother her from time to time.  She was considering surgery, but she takes ibuprofen and it seems to be well-controlled.  She is here now for consultation.","Ms. XYZ has a history of flexor carpi radialis tendon in her forearm that has become inflamed. She has had two cortisone shots. She does have a few hobbies, and she plays several instruments. Pain worsens with playing these instruments. She is thinking about having surgery, but if it is managed with the anti-inflammatories, will she need it?","Doctor: Good morning, Miss XYZ.
+Patient: Good morning, Doctor.
+Doctor: So, I hear from my nurses you have F C R tendinitis. Have you seen another doctor for this?
+Patient: Yes, I saw Doctor A B C, but what is F C R tendinitis? I don't have his notes with me today. 
+Doctor:  That stands for flexor carpi radialis, it's a tendon in your forearm that has become inflamed. 
+Patient: Okay, thank you for explaining that for me. 
+Doctor: You're very welcome, my dear. So, you don't have his reports, but do you remember how this has been treated in the past? 
+Patient: So far, I've had two cortisone shots. 
+Doctor: I see. So, what do you do for fun? Do you have any hobbies?
+Patient: Actually, I play a few instruments. 
+Doctor: Does this make the pain worse?
+Patient: Yes, but only from time to time. 
+Doctor: I see. Do you take anti-inflammatories when the pain gets bad?
+Patient: Yeah, I do. I was thinking about having surgery, but if it's managed with the anti-inflammatories would I even need it? I'd like your opinion on that.",,,,,,,
+61,MEDICATIONS,None except the Amoxil and Aldex started on Monday.,None.,"Doctor: What are your current medications?
+Patient: None, except the Amoxil and Aldex that I started on Monday. ",,,,,,,
+125,EDCOURSE,"1.  Serotonin syndrome.  After reevaluation of the patient including evaluation of the lab abnormalities it was felt that she likely had serotonin syndrome with obvious restlessness, increased bowel activity, agitation, and elevated white count and CPK.  She did not have fever, tremor or hyperreflexia.  Her CPK improved with IV fluids.  She dramatically improved with this discontinuation of her Prozac.  Her white count came back down towards normal.  At time of discharge, she was really feeling back to normal. 2.  Depression and anxiety with history of panic attacks exacerbated by her husband leaving her 2 weeks ago.  We discussed this.  Also, discussed the situation with a psychiatrist who is available on Friday and I discussed the situation with the patient.  In regards to her medications, we are discontinuing the Prozac and she is being reevaluated by Dr. X on Monday or Tuesday.  Cymbalta has been recommended as a good alternative medication for her.  The patient does have a counselor.  It is going to be difficult for her to go home alone.  I discussed the resources with her.  She has a daughter who will be coming to town in a couple of weeks, but she does have a friend that she can call and stay the next few days with. 3.  Hypertension.  She will continue on her usual medications. 4.  Diabetes mellitus.  She will continue on her usual medications. 5.  Diarrhea resolved.  Her electrolyte abnormalities resolved.  She had received fluid rehydration.","The patient is a very restless, easily agitated, has diarrhea, but no fever or shakiness. She denies any fever, tremor or hypperflexia, so we will give her some IV fluids and she will be seen in an hour or so. Her Cpk counts have improved with IV fluid and she has stopped taking Prozac. She has a history of panic attacks and anxiety. Last Friday, she talked to a psychiatrist and he recommended Cymbalta as an alternative to prozac, and she stopped taking that and she is going to see him on Monday or Tuesday. She is staying with a friend for the next three days. She continues to have hypertension and diabetes mellitus.","Patient: I just had few questions. Can you tell me about my diagnosis?
+Doctor: Sure. It's called Serotonin syndrome, ma'am. After careful evaluation of your labs, we found out that your white count and C P K was high, and those abnormalities lined up with serotonin syndrome. What are you experiencing right now?
+Patient: I have been very restless and easily agitated, I have diarrhea. But no fever or shakiness.
+Doctor: These can match serotonin syndrome as well. You deny any fever, tremor or hypperflexia so we will give you some IV fluids and I will check on you in an hour or so.
+Patient: Okay. 
+Doctor: Looks like your C P K counts improved with I V fluids and after discontinuing Prozac.
+Patient: How are the counts now? Are they normal? Because I feel normal.
+Doctor: Yes, your C P K and white blood cell counts have come back down. Almost normal now.
+Patient: My husband left me two weeks ago. My panic attacks are increasing day by day.
+Doctor: Okay, I see that you have a history of panic attacks and you do have depression and anxiety, is that correct? Last Friday, I talked to psychiatrist about your issues, and he recommended Cymbalta as an alternative to Prozac. 
+Patient: Yes, I stopped taking Prozac, and I am going to see him on Monday or Tuesday. I have a counselor too.
+Patient: I do think it will be difficult to go home alone but my daughter is coming to visit me in two weeks.
+Doctor: Oh wow.
+Patient: Yeah.
+Doctor: That's nice. Do you have someone who can drop you home and help you?
+Patient: Yes, I have a friend who does that, I am staying with her for next three days.
+Doctor: Okay that sounds good. Just continue with your medications for high blood pressure and diabetes as well. So, we treated your imbalance issues and gave you IV fluids, you do not have any more diarrhea, right?
+Patient: Yes, that's right.",,,,,,,
+180,PASTMEDICALHX,Unremarkable.,Noncontributory.,"Doctor: Do you have any medical conditions in your past that I should know about? 
+Patient: No, not that I know of. 
+Doctor: So, there's no history of depression, high blood pressure, or anything like that?
+Patient: Oh, no. I can't remember anything.",,,,,,,
+154,PASTMEDICALHX,"Remarkable for chronic pain.  He has had multiple stab wounds, gunshot wounds, and a variety of other injuries that resulted him having chronic pain and he states that is what triggers of him getting on heroin to try to get out of pain.  He has previously been followed by ABC but has not seen him for several years.",The patient states that he has been treated for heroin abuse several years ago. He continues to use heroin.,"Patient: I am in pain! You have to help me. 
+Doctor: Where is the pain? 
+Patient: It is all over. My whole body hurts. I have been stabbed, shot, and injured multiple times that I have chronic pain and am in pain all the time. 
+Doctor: I have your chart notes from Doctor X Y Z from several years ago. I see that you have been treated for heroin use. Are you using heroin again, sir? 
+Patient: Yes! I have been trying to cope with the pain and I just keep going back. When the pain hits me hard the cravings start.",,,,,,,
+80,EDCOURSE,RESTRAINTS: None.  She does have a palm protector in her right hand.,The patient is not restrained. She has a right hand palm protector.,"Guest_clinician: Is the patient restrained? 
+Doctor: No, but she does have a palm protector in her right hand.",,,,,,,
+7,FAM/SOCHX,"Two half-brothers, ages 26 and 28, both in good health.  Parents are in good health.  A maternal great-grandmother had a deep venous thrombosis (DVT) of leg in her 40s.  A maternal great-uncle developed leukemia around age 50.  A maternal great-grandfather had bone cancer around age 80.  His paternal grandfather died of colon cancer at age 73, which he had had since age 68.  Adult-onset diabetes is present in distant relatives on both sides.",The patient's parents have no known medical problems. She has two half-brothers who are healthy. Her grandmother had DVT in her leg. Her great grandfather had bone cancer in his 80s. Her mother's brother was recently diagnosed with leukemia. Her father's father had colon cancer since he was 68.,"Doctor: What is your family medical history? 
+Patient: My parents do not have any health conditions. I have two half brothers that are in good health as well. 
+Doctor: How old are your brothers? 
+Patient: Twenty six and twenty eight. My grandmother on my mom's side had D V T in her leg. I think she was in her forty's.
+Doctor: Any family history of diabetes? 
+Patient: I think my aunt from my dad's side of the family and my cousins on my mom's side of the family are diabetic? Oh. My great grandfather had bone cancer.  He was in his eighties. My mom's brother was recently diagnosed with leukemia. He is around fifty years old. Then my dad's dad had colon cancer at seventy three. He had it since he was sixty eight, though. I think that is it.",,,,,,,
+33,FAM/SOCHX,The patient does not smoke nor drink alcohol.,She is a nonsmoker and nondrinker.,"Doctor: Do you smoke cigarettes?
+Patient: No, I do not.
+Doctor: Good, no one should.
+Patient: Yeah, it's a bad habit.
+Doctor: Okay. How about alcohol?
+Patient: No, I don't drink either.
+Doctor: Okay.
+Patient: Yeah.",,,,,,,
+130,DIAGNOSIS,Foreign body OS.,Foreign body in his left eye.,"Doctor: Looks like he has a foreign body in his left eye. 
+Guest_family: Does he need to see an eye doctor after this?",,,,,,,
+37,FAM/SOCHX,polysubstance abuse. smoked 1 pack per day for 15years.,"The patient has been smoking one pack of cigarettes per day for 15 years. He has also been taking oxy and narco, which he gets from the street. He is an addict.","Doctor: Have you ever smoked? 
+Patient: Yes, I've been smoking around one pack. 
+Doctor: Each day, is it? 
+Patient: Yes.
+Doctor: For how long? 
+Patient: Around fifteen years. 
+Doctor: Do you take any other drug or consume alcohol? 
+Patient: Yeah, I'm an addict. I take oxy and a few more narco stuff, which I get from the street, and I drink a lot. I need help.",,,,,,,
+74,GENHX,"The patient is a 68-year-old female with a history of knee pain for 13 years.  She had previous total knee arthroplasty and revision at an outside facility.  She had continued pain, snapping, malalignment, difficulty with ambulation, and giving away and wished to undergo additional revision surgery.","The patient is a 68-year-old female who has had knee pain for 13 years. She has had a previous knee replacement at another facility, but she would like to have another surgery. The patient states that she has a great deal of pain and discomfort with walking and pain in the knee. She had x-rays done today that showed some malalignment of the hardware from her previous surgery.","Doctor: Good morning, ma'am. 
+Patient: Good morning, doctor. 
+Doctor: What's a young lady like you doing in my office today? 
+Patient: Well, I'm not as young as I used to be, I'm sixty eight years old now. 
+Doctor: So, what seems to be the problem today? 
+Patient: Well, I've had knee pain for about thirteen years now. 
+Doctor: I see, how have you been treated for this in the past? 
+Patient: I actually had a knee replacement at another facility, but I'd like to have another surgery. 
+Doctor: What kind of symptoms are you having? 
+Patient: I have so much pain, and I feel snapping, I'm also having trouble walking. It feels like my knee is giving away. 
+Doctor: Okay, did they do any x rays today? 
+Patient: Yeah, the tech just brought me back. 
+Doctor: Good, well, these show some malalignment of the hardware from your previous surgery.",,,,,,,
