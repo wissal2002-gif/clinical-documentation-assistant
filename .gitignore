@@ -234,3 +234,7 @@ models/
 *.mp3
 .ipynb_checkpoints/
 .env
+results/risk_splits/
+data/
+models/
+*.safetensors
