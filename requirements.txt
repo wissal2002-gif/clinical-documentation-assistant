@@ -1,5 +1,6 @@
 torch
 transformers
+sentencepiece
 datasets
 scikit-learn
 evaluate
@@ -11,3 +12,4 @@ openai-whisper
 matplotlib
 pandas
 numpy
+scipy
