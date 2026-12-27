@@ -20,19 +20,25 @@ from transformers import (
 
 
 # ============================ Configuration ============================
-# Correspondance issue de la carte du jeu
-# gokulan006/risk-analysis-dataset : 0 = risque élevé, 1 = risque faible,
-# 2 = risque modéré.
-RISK_LABELS = {0: "Risque élevé", 1: "Risque faible", 2: "Risque modéré"}
+# Correspondance issue de la carte du jeu gokulan006/risk-analysis-dataset :
+# 0 = risque élevé, 1 = risque faible, 2 = risque modéré. Les libellés affichés
+# décrivent la catégorie d'entraînement.
+RISK_LABELS = {
+    0: "Signal de crise possible",
+    1: "Aucun signal de détresse marqué",
+    2: "Détresse psychologique possible",
+}
 RISK_ICON = {0: "🔴", 1: "🟢", 2: "🟠"}
 RISK_EXPLANATION = {
-    0: "Le modèle repère des propos évoquant un risque élevé (idées "
-       "suicidaires, crise). À examiner en priorité par le thérapeute.",
-    1: "Le modèle ne repère pas de signal de détresse marqué dans les "
-       "propos du patient.",
-    2: "Le modèle repère des signaux de détresse (anxiété, humeur "
-       "dépressive, stress), sans signe explicite de crise.",
+    0: "Dans les données d'entraînement, cette catégorie regroupe des textes évoquant "
+       "explicitement des idées suicidaires, un plan, une intention d'automutilation "
+       "ou une crise immédiate.",
+    1: "Dans les données d'entraînement, cette catégorie regroupe des discussions "
+       "générales ou neutres, sans détresse marquée.",
+    2: "Dans les données d'entraînement, cette catégorie regroupe des textes évoquant "
+       "dépression, anxiété, détresse ou stress, sans intention suicidaire explicite.",
 }
+MIN_PATIENT_WORDS = 15
 
 NOTE_MODEL_PATH = os.getenv("NOTE_MODEL_PATH", "wissal2003/clinical-note-flan-t5-base")
 RISK_MODEL_PATH = os.getenv("RISK_MODEL_PATH", "wissal2003/risk-roberta-base")
@@ -333,18 +339,22 @@ def analyse_dialogue(dialogue: str, header: str):
 
         predicted = int(np.argmax(probabilities))
         scores = {RISK_LABELS[i]: float(p) for i, p in enumerate(probabilities)}
+        n_words = len(patient_text.split())
         if only_patient:
             source = "Analyse basée sur les propos du patient."
         else:
             source = ("⚠️ Aucune ligne « Patient: » trouvée : le dialogue complet a "
                       "été analysé, ce qui rend l'estimation moins fiable.")
+        if n_words < MIN_PATIENT_WORDS:
+            source += (" ⚠️ Texte du patient très court (moins de "
+                       + str(MIN_PATIENT_WORDS) + " mots) : estimation peu fiable.")
         risk_md = (
-            "### " + RISK_ICON[predicted] + " Estimation du modèle : "
-            + RISK_LABELS[predicted].lower() + "\n"
+            "### " + RISK_ICON[predicted] + " Le texte du patient ressemble à la "
+            "catégorie : " + RISK_LABELS[predicted] + "\n"
             + RISK_EXPLANATION[predicted] + "\n\n" + source + "\n\n"
-            "*Estimation automatique d'un modèle entraîné sur des publications en "
-            "ligne. Elle n'a pas été validée cliniquement et ne remplace pas "
-            "l'évaluation du thérapeute.*"
+            "*Il s'agit d'une ressemblance statistique avec des publications en ligne, "
+            "pas d'une évaluation de la personne. Elle n'a pas été validée "
+            "cliniquement et ne remplace pas l'évaluation du thérapeute.*"
         )
         return note, checks_md, risk_md, scores
     except Exception as error:
@@ -402,7 +412,7 @@ def build_interface() -> gr.Blocks:
         checks_output = gr.Markdown()
         risk_summary = gr.Markdown()
         risk_scores = gr.Label(
-            label="Répartition estimée par le modèle (non calibrée)",
+            label="Ressemblance avec chaque catégorie (non calibrée)",
             num_top_classes=3,
         )
 
