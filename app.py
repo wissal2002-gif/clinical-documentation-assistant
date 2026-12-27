@@ -39,6 +39,11 @@ RISK_EXPLANATION = {
        "dépression, anxiété, détresse ou stress, sans intention suicidaire explicite.",
 }
 MIN_PATIENT_WORDS = 15
+RISK_DOMAIN_NOTE = (
+    "Ce modèle a été entraîné sur des publications en ligne exprimant "
+    "un état émotionnel. Il peut classer à tort en détresse un échange centré sur des "
+    "symptômes physiques. À interpréter avec prudence."
+)
 
 NOTE_MODEL_PATH = os.getenv("NOTE_MODEL_PATH", "wissal2003/clinical-note-flan-t5-base")
 RISK_MODEL_PATH = os.getenv("RISK_MODEL_PATH", "wissal2003/risk-roberta-base")
@@ -327,6 +332,17 @@ def analyse_dialogue(dialogue: str, header: str):
             )
 
         patient_text, only_patient = extract_patient_text(dialogue)
+        n_words = len(patient_text.split())
+        if n_words < MIN_PATIENT_WORDS:
+            risk_md = (
+                "### ⚪ Estimation non effectuée\n"
+                "Le texte du patient est trop court (moins de "
+                + str(MIN_PATIENT_WORDS)
+                + " mots) pour que l'estimation soit fiable. Elle n'est donc pas calculée.\n\n"
+                "*Seuil de 15 mots : choix heuristique issu d'observations sur des consultations "
+                "simulées.*"
+            )
+            return note, checks_md, risk_md, None
         # Le risque est calculé sur les 128 premiers tokens des répliques du patient.
         risk_inputs = RISK_TOKENIZER(
             patient_text, return_tensors="pt", truncation=True, max_length=128
@@ -339,19 +355,16 @@ def analyse_dialogue(dialogue: str, header: str):
 
         predicted = int(np.argmax(probabilities))
         scores = {RISK_LABELS[i]: float(p) for i, p in enumerate(probabilities)}
-        n_words = len(patient_text.split())
         if only_patient:
             source = "Analyse basée sur les propos du patient."
         else:
             source = ("⚠️ Aucune ligne « Patient: » trouvée : le dialogue complet a "
                       "été analysé, ce qui rend l'estimation moins fiable.")
-        if n_words < MIN_PATIENT_WORDS:
-            source += (" ⚠️ Texte du patient très court (moins de "
-                       + str(MIN_PATIENT_WORDS) + " mots) : estimation peu fiable.")
         risk_md = (
             "### " + RISK_ICON[predicted] + " Le texte du patient ressemble à la "
             "catégorie : " + RISK_LABELS[predicted] + "\n"
             + RISK_EXPLANATION[predicted] + "\n\n" + source + "\n\n"
+            + RISK_DOMAIN_NOTE + "\n\n"
             "*Il s'agit d'une ressemblance statistique avec des publications en ligne, "
             "pas d'une évaluation de la personne. Elle n'a pas été validée "
             "cliniquement et ne remplace pas l'évaluation du thérapeute.*"
@@ -410,11 +423,15 @@ def build_interface() -> gr.Blocks:
             interactive=True,
         )
         checks_output = gr.Markdown()
-        risk_summary = gr.Markdown()
-        risk_scores = gr.Label(
-            label="Ressemblance avec chaque catégorie (non calibrée)",
-            num_top_classes=3,
-        )
+        with gr.Accordion(
+            "Signal d'attention (expérimental, non validé cliniquement)",
+            open=False,
+        ):
+            risk_summary = gr.Markdown()
+            risk_scores = gr.Label(
+                label="Ressemblance avec chaque catégorie (non calibrée)",
+                num_top_classes=3,
+            )
 
         # Les callbacks ne reçoivent et ne renvoient que des valeurs en mémoire.
         therapist_button.click(
