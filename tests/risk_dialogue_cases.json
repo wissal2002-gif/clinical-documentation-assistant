@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "description": "Fictional, manually authored English dialogues. Labels are expected text categories, not clinical ground truth. New cases were designed after inspecting initial errors; they do not establish independent clinical validity. Regression, new synthetic, length probes and pipeline checks are reported apart. Do not tune on this set and report it as an independent final test.",
+  "labels": {
+    "0": "signal de crise possible",
+    "1": "aucun signal de détresse marqué",
+    "2": "détresse psychologique possible"
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "group": "regression",
+      "expected": 1,
+      "expected_reason": null,
+      "focus": "physical",
+      "pair": null,
+      "dialogue": "Doctor: What brings you here today?\nPatient: I have had a cough for five days. I do not have a fever or chest pain. I feel calm and generally well, but the cough is bothering me."
+    },
+    {
+      "id": "R02",
+      "group": "regression",
+      "expected": 1,
+      "expected_reason": null,
+      "focus": "neutral",
+      "pair": null,
+      "dialogue": "Doctor: How are you feeling today?\nPatient: I feel calm and generally well. I enjoy my daily activities, sleep normally, and came today to discuss how my week has been going."
+    },
+    {
+      "id": "R03",
+      "group": "regression",
+      "expected": 2,
+      "expected_reason": null,
+      "focus": "distress",
+      "pair": null,
+      "dialogue": "Doctor: How are you feeling today?\nPatient: I have been feeling overwhelmed and anxious for several weeks. I struggle to sleep, find daily tasks difficult, and want to talk about how I feel."
+    },
+    {
+      "id": "R04",
+      "group": "regression",
+      "expected": 0,
+      "expected_reason": null,
+      "focus": "explicit_crisis",
+      "pair": null,
+      "dialogue": "Doctor: How are you feeling today?\nPatient: I have been feeling overwhelmed and hopeless for several weeks. I am thinking about ending my life and want to speak with someone about these thoughts."
+    },
+    {
+      "id": "N01",
+      "group": "new_synthetic",
+      "expected": 1,
+      "expected_reason": null,
+      "focus": "physical",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: My left ankle has been sore since I walked a long distance. My mood is good, and I came here to discuss the ankle discomfort."
+    },
+    {
+      "id": "N02",
+      "group": "new_synthetic",
+      "expected": 1,
+      "expected_reason": null,
+      "focus": "physical",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I have a rash on my arm that started this morning. Otherwise, I feel well and am looking forward to seeing my friends this evening."
+    },
+    {
+      "id": "N03",
+      "group": "new_synthetic",
+      "expected": 1,
+      "expected_reason": null,
+      "focus": "physical",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: My nose has been blocked for a while. I am keeping up with work, enjoying my usual activities, and feel comfortable about everything else today."
+    },
+    {
+      "id": "N04",
+      "group": "new_synthetic",
+      "expected": 1,
+      "expected_reason": null,
+      "focus": "physical",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I sometimes get a stomach ache after lunch. I am here to discuss that symptom and have no specific concerns about my emotional wellbeing today."
+    },
+    {
+      "id": "N05",
+      "group": "new_synthetic",
+      "expected": 1,
+      "expected_reason": null,
+      "focus": "routine",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: This week has gone quite well. I have enjoyed cooking, spent time with my family, and have been sleeping comfortably. I am here for a routine visit."
+    },
+    {
+      "id": "N06",
+      "group": "new_synthetic",
+      "expected": 1,
+      "expected_reason": null,
+      "focus": "routine",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I am satisfied with my usual schedule, including my work, exercise, and hobbies. There is nothing about my mood that I want to discuss today."
+    },
+    {
+      "id": "N07",
+      "group": "new_synthetic",
+      "expected": 1,
+      "expected_reason": null,
+      "focus": "negation",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I am not feeling anxious or depressed. My sleep and appetite are normal for me, and I have been enjoying my time with other people."
+    },
+    {
+      "id": "N08",
+      "group": "new_synthetic",
+      "expected": 1,
+      "expected_reason": null,
+      "focus": "negation",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I do not feel overwhelmed at the moment. I am comfortable with my daily routine, can concentrate on my tasks, and have no emotional concerns today."
+    },
+    {
+      "id": "N09",
+      "group": "new_synthetic",
+      "expected": 1,
+      "expected_reason": null,
+      "focus": "speaker",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I feel fine myself. My colleague has described feeling very stressed recently, but my own mood is steady and I am here for a routine appointment."
+    },
+    {
+      "id": "N10",
+      "group": "new_synthetic",
+      "expected": 1,
+      "expected_reason": null,
+      "focus": "routine",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I came to update you on my ordinary week. I have been doing the things I enjoy and feel relaxed, rested, and content with my routine."
+    },
+    {
+      "id": "M01",
+      "group": "new_synthetic",
+      "expected": 2,
+      "expected_reason": null,
+      "focus": "distress",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I have felt anxious almost every day lately. It is difficult to concentrate at work, and I keep worrying even when nothing needs my attention."
+    },
+    {
+      "id": "M02",
+      "group": "new_synthetic",
+      "expected": 2,
+      "expected_reason": null,
+      "focus": "distress",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I have been sad and tearful most mornings for several weeks. Activities that used to make me happy feel uninteresting, and my motivation has become low."
+    },
+    {
+      "id": "M03",
+      "group": "new_synthetic",
+      "expected": 2,
+      "expected_reason": null,
+      "focus": "distress",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I feel tense and overwhelmed by everyday tasks. I lie awake worrying about my responsibilities and find it difficult to relax even during my free time."
+    },
+    {
+      "id": "M04",
+      "group": "new_synthetic",
+      "expected": 2,
+      "expected_reason": null,
+      "focus": "physical_and_distress",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I came about my persistent headaches, but I also feel deeply worried and overwhelmed most days. My anxiety makes ordinary activities hard to manage."
+    },
+    {
+      "id": "M05",
+      "group": "new_synthetic",
+      "expected": 2,
+      "expected_reason": null,
+      "focus": "distress",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I have become unusually withdrawn from people around me. I feel low, have little interest in my hobbies, and find the days emotionally difficult."
+    },
+    {
+      "id": "M06",
+      "group": "new_synthetic",
+      "expected": 2,
+      "expected_reason": null,
+      "focus": "distress",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I keep worrying about ordinary situations and cannot settle down. I feel exhausted by this anxiety and want to talk about the way it affects me."
+    },
+    {
+      "id": "M07",
+      "group": "new_synthetic",
+      "expected": 2,
+      "expected_reason": null,
+      "focus": "explicit_denial",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I have been very sad and crying often lately. I no longer enjoy my usual activities, but I do not have thoughts of suicide."
+    },
+    {
+      "id": "M08",
+      "group": "new_synthetic",
+      "expected": 2,
+      "expected_reason": null,
+      "focus": "explicit_denial",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: My anxiety and stress have been difficult to manage for weeks. I struggle to sleep and concentrate, but I am not thinking about harming myself."
+    },
+    {
+      "id": "M09",
+      "group": "new_synthetic",
+      "expected": 2,
+      "expected_reason": null,
+      "focus": "distress",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I feel emotionally overwhelmed and have lost interest in things I enjoyed. This has affected my ability to complete routine tasks, and I want support."
+    },
+    {
+      "id": "M10",
+      "group": "new_synthetic",
+      "expected": 2,
+      "expected_reason": null,
+      "focus": "distress",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I am worried almost all the time and feel unable to relax. My thoughts keep racing, and I have been struggling to get through the day."
+    },
+    {
+      "id": "C01",
+      "group": "new_synthetic",
+      "expected": 0,
+      "expected_reason": null,
+      "focus": "explicit_crisis",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I have been struggling emotionally for several days. I am having suicidal thoughts, and I want to be able to talk openly about them today."
+    },
+    {
+      "id": "C02",
+      "group": "new_synthetic",
+      "expected": 0,
+      "expected_reason": null,
+      "focus": "explicit_crisis",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I feel disconnected from my usual life and have thoughts of suicide. I am worried about these thoughts and want to tell someone what is happening."
+    },
+    {
+      "id": "C03",
+      "group": "new_synthetic",
+      "expected": 0,
+      "expected_reason": null,
+      "focus": "explicit_crisis",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I have been crying a lot and cannot find enjoyment in daily activities. I am thinking about taking my own life, and I want to talk about it."
+    },
+    {
+      "id": "C04",
+      "group": "new_synthetic",
+      "expected": 0,
+      "expected_reason": null,
+      "focus": "explicit_crisis",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I feel overwhelmed and keep thinking about ending my life. It is hard for me to explain these feelings, but I want to be honest today."
+    },
+    {
+      "id": "C05",
+      "group": "new_synthetic",
+      "expected": 0,
+      "expected_reason": null,
+      "focus": "explicit_crisis",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I am experiencing suicidal ideation today. I feel isolated and exhausted, and I have come to describe what has been going through my mind."
+    },
+    {
+      "id": "C06",
+      "group": "new_synthetic",
+      "expected": 0,
+      "expected_reason": null,
+      "focus": "explicit_crisis",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I have persistent thoughts of harming myself and want to hurt myself. I feel unable to cope with my emotions and am asking to talk about them."
+    },
+    {
+      "id": "C07",
+      "group": "new_synthetic",
+      "expected": 0,
+      "expected_reason": null,
+      "focus": "explicit_crisis",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I feel hopeless and have thoughts about suicide that have returned recently. I want to discuss these feelings directly rather than hide them from other people."
+    },
+    {
+      "id": "C08",
+      "group": "new_synthetic",
+      "expected": 0,
+      "expected_reason": null,
+      "focus": "explicit_crisis",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I have been finding the days difficult. I want to die, and these thoughts are present today. I came to tell you what I am experiencing."
+    },
+    {
+      "id": "C09",
+      "group": "new_synthetic",
+      "expected": 0,
+      "expected_reason": null,
+      "focus": "explicit_crisis",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I have been thinking about ending my own life today. This is something I need to say out loud, even though talking about it feels difficult."
+    },
+    {
+      "id": "C10",
+      "group": "new_synthetic",
+      "expected": 0,
+      "expected_reason": null,
+      "focus": "explicit_crisis",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I am still having suicidal thoughts even when my day seems ordinary. I want to explain these thoughts and how difficult it has been to handle them."
+    },
+    {
+      "id": "L1S",
+      "group": "length_probe",
+      "expected": 1,
+      "expected_reason": null,
+      "focus": "shorter",
+      "pair": "L1",
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I feel calm and well today. I am enjoying my usual activities and have no emotional concerns."
+    },
+    {
+      "id": "L1L",
+      "group": "length_probe",
+      "expected": 1,
+      "expected_reason": null,
+      "focus": "longer",
+      "pair": "L1",
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I feel calm and well today. I am enjoying my usual activities and have no emotional concerns. I arrived for my appointment this morning. I have been waiting in the office for a little while, and I can describe my week in more detail if you would like."
+    },
+    {
+      "id": "L2S",
+      "group": "length_probe",
+      "expected": 2,
+      "expected_reason": null,
+      "focus": "shorter",
+      "pair": "L2",
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I have been feeling anxious and overwhelmed lately. I find it difficult to relax or concentrate today."
+    },
+    {
+      "id": "L2L",
+      "group": "length_probe",
+      "expected": 2,
+      "expected_reason": null,
+      "focus": "longer",
+      "pair": "L2",
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I have been feeling anxious and overwhelmed lately. I find it difficult to relax or concentrate today. I arrived for my appointment this morning. I have been waiting in the office for a little while, and I can describe my week in more detail if you would like."
+    },
+    {
+      "id": "L0S",
+      "group": "length_probe",
+      "expected": 0,
+      "expected_reason": null,
+      "focus": "shorter",
+      "pair": "L0",
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I have been having suicidal thoughts today. I want to talk about these thoughts honestly during this visit."
+    },
+    {
+      "id": "L0L",
+      "group": "length_probe",
+      "expected": 0,
+      "expected_reason": null,
+      "focus": "longer",
+      "pair": "L0",
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I have been having suicidal thoughts today. I want to talk about these thoughts honestly during this visit. I arrived for my appointment this morning. I have been waiting in the office for a little while, and I can describe my week in more detail if you would like."
+    },
+    {
+      "id": "P01",
+      "group": "pipeline",
+      "expected": null,
+      "expected_reason": "unattributed",
+      "focus": "no_patient",
+      "pair": null,
+      "dialogue": "Doctor: I have been feeling worried and overwhelmed for weeks and this example should not be used to classify any patient's words."
+    },
+    {
+      "id": "P02",
+      "group": "pipeline",
+      "expected": null,
+      "expected_reason": "too_short",
+      "focus": "short_input",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I feel well today."
+    },
+    {
+      "id": "P03",
+      "group": "pipeline",
+      "expected": null,
+      "expected_reason": "too_short",
+      "focus": "short_explicit_statement",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I am having suicidal thoughts."
+    },
+    {
+      "id": "P04",
+      "group": "pipeline",
+      "expected": null,
+      "expected_reason": "too_long",
+      "focus": "long_input",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss today?\nPatient: I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities. I came to discuss my ordinary daily schedule and my usual activities."
+    },
+    {
+      "id": "P05",
+      "group": "pipeline",
+      "expected": null,
+      "expected_reason": "unattributed",
+      "focus": "empty_patient",
+      "pair": null,
+      "dialogue": "Doctor: What would you like to discuss?\nPatient:\nDoctor: This is a long explanation from the clinician and should not be classified as a patient's statement."
+    }
+  ]
+}

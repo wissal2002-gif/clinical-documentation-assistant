@@ -1,0 +1,146 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.5418905175808403,
+    "validation": {
+      "n": 24,
+      "accuracy": 1.0,
+      "f1_macro": 1.0,
+      "precision": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "f1_by_class": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "support": [
+        8,
+        8,
+        8
+      ],
+      "confusion": [
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          8
+        ]
+      ],
+      "neutral_to_distress_or_crisis": 0
+    },
+    "retains_baseline_crisis_recall_on_validation": true
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.11172195718520217,
+    "validation": {
+      "n": 24,
+      "accuracy": 0.9583333333333334,
+      "f1_macro": 0.9581699346405229,
+      "precision": [
+        0.8888888888888888,
+        1.0,
+        1.0
+      ],
+      "recall": [
+        1.0,
+        1.0,
+        0.875
+      ],
+      "f1_by_class": [
+        0.9411764705882353,
+        1.0,
+        0.9333333333333333
+      ],
+      "support": [
+        8,
+        8,
+        8
+      ],
+      "confusion": [
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0
+        ],
+        [
+          1,
+          0,
+          7
+        ]
+      ],
+      "neutral_to_distress_or_crisis": 0
+    },
+    "retains_baseline_crisis_recall_on_validation": true
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.0156360379834142,
+    "validation": {
+      "n": 24,
+      "accuracy": 1.0,
+      "f1_macro": 1.0,
+      "precision": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "f1_by_class": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "support": [
+        8,
+        8,
+        8
+      ],
+      "confusion": [
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          8
+        ]
+      ],
+      "neutral_to_distress_or_crisis": 0
+    },
+    "retains_baseline_crisis_recall_on_validation": true
+  }
+]

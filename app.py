@@ -10,6 +10,9 @@ import gradio as gr
 import numpy as np
 import torch
 from scipy.signal import resample_poly
+from src.consistency import check_consistency, extract_patient_text
+from src.critical_checks import has_explicit_critical_statement
+from src.risk_inference import MIN_PATIENT_WORDS, RISK_LABELS, RISK_MODEL_PATH, predict_risk
 from transformers import (
     AutoModelForSequenceClassification,
     AutoTokenizer,
@@ -20,14 +23,7 @@ from transformers import (
 
 
 # ============================ Configuration ============================
-# Correspondance issue de la carte du jeu gokulan006/risk-analysis-dataset :
-# 0 = risque élevé, 1 = risque faible, 2 = risque modéré. Les libellés affichés
-# décrivent la catégorie d'entraînement.
-RISK_LABELS = {
-    0: "Signal de crise possible",
-    1: "Aucun signal de détresse marqué",
-    2: "Détresse psychologique possible",
-}
+# Correspondance des catégories partagée avec le script de test.
 RISK_ICON = {0: "🔴", 1: "🟢", 2: "🟠"}
 RISK_EXPLANATION = {
     0: "Dans les données d'entraînement, cette catégorie regroupe des textes évoquant "
@@ -38,7 +34,6 @@ RISK_EXPLANATION = {
     2: "Dans les données d'entraînement, cette catégorie regroupe des textes évoquant "
        "dépression, anxiété, détresse ou stress, sans intention suicidaire explicite.",
 }
-MIN_PATIENT_WORDS = 15
 RISK_DOMAIN_NOTE = (
     "Ce modèle a été entraîné sur des publications en ligne exprimant "
     "un état émotionnel. Il peut classer à tort en détresse un échange centré sur des "
@@ -46,7 +41,6 @@ RISK_DOMAIN_NOTE = (
 )
 
 NOTE_MODEL_PATH = os.getenv("NOTE_MODEL_PATH", "wissal2003/clinical-note-flan-t5-base")
-RISK_MODEL_PATH = os.getenv("RISK_MODEL_PATH", "wissal2003/risk-roberta-base")
 WHISPER_MODEL_PATH = "openai/whisper-base"
 WHISPER_SAMPLE_RATE = 16000
 
@@ -192,97 +186,37 @@ def undo_last_reply(dialogue: str) -> tuple[str, str]:
     return "\n".join(lines), "Dernière réplique annulée."
 
 
-# ============================ Vérifications du dialogue ============================
-def extract_patient_text(dialogue: str) -> tuple[str, bool]:
-    """Retourne les répliques du patient, et si au moins une a été trouvée."""
-    patient = []
-    for line in dialogue.splitlines():
-        line = line.strip()
-        if line.lower().startswith("patient:"):
-            reply = line[len("Patient:"):].strip()
-            if reply:
-                patient.append(reply)
-    if patient:
-        return " ".join(patient), True
-    return dialogue, False
+# ============================ Vérification de la note ============================
+def review_note(dialogue: str, note: str, header: str) -> str:
+    """Recalcule les alertes sur le brouillon courant, sans relancer les modèles."""
+    error = validate_dialogue(dialogue)
+    if error:
+        return error
+    if not isinstance(note, str) or not note.strip():
+        return "Aucun brouillon à vérifier."
+    if header not in SECTIONS:
+        return "Section inconnue."
+    warnings = check_consistency(dialogue, note, header)
+    if warnings is None:
+        return ("⚪ **Vérification limitée :** répliques du patient non identifiées. "
+                "Relis le dialogue et le brouillon manuellement.")
+    if warnings:
+        return ("⚠️ **Points à vérifier dans la note :**\n"
+                + "\n".join("- " + w for w in warnings))
+    return ("Les vérifications simples ne signalent pas d'incohérence. "
+            "**Cela ne garantit pas que la note est exacte : relis-la avant de la valider.**")
 
 
-SYMPTOM_STEMS = [
-    "nause", "fever", "headache", "cough", "vomit", "dizz", "chill",
-    "rash", "fatigue", "tired", "pain", "breath", "diarrhea", "sleep",
-    "appetite", "swelling", "bleeding", "allerg",
-]
-NEGATIONS = ("no", "not", "never", "denies", "denied", "without", "none", "nor")
-CLAUSE_SPLIT = re.compile(
-    r"[.;,!?:\n]|\bbut\b|\bhowever\b|\balthough\b", re.IGNORECASE
-)
-UNITS = {
-    "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
-    "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11,
-    "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15,
-    "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19,
-}
-TENS = {
-    "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
-    "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90,
-}
-
-
-def _mentions(text: str, stem: str) -> tuple[bool, bool]:
-    """Indique si un symptôme est affirmé et/ou nié dans le texte (règle simple)."""
-    affirmed = denied = False
-    for clause in CLAUSE_SPLIT.split(text.lower()):
-        words = re.findall(r"[a-z']+", clause)
-        for i, word in enumerate(words):
-            if word.startswith(stem):
-                if any(w in NEGATIONS for w in words[max(0, i - 4):i]):
-                    denied = True
-                else:
-                    affirmed = True
-    return affirmed, denied
-
-
-def numbers_in(text: str) -> set:
-    """Chiffres du texte, en convertissant les nombres écrits en lettres."""
-    found = set(re.findall(r"\d+(?:[.,]\d+)?", text))
-    words = re.findall(r"[a-z]+", text.lower())
-    i = 0
-    while i < len(words):
-        word = words[i]
-        if word in TENS:
-            value = TENS[word]
-            if i + 1 < len(words) and 0 < UNITS.get(words[i + 1], 0) < 10:
-                value += UNITS[words[i + 1]]
-                i += 1
-            found.add(str(value))
-        elif word in UNITS:
-            found.add(str(UNITS[word]))
-        i += 1
-    return found
-
-
-def check_consistency(dialogue: str, note: str) -> list:
-    """Vérifications automatiques simples entre propos du patient et note."""
-    patient_text, _ = extract_patient_text(dialogue)
-    warnings = []
-    for stem in SYMPTOM_STEMS:
-        p_aff, p_den = _mentions(patient_text, stem)
-        n_aff, n_den = _mentions(note, stem)
-        if p_aff and not p_den and n_den and not n_aff:
-            warnings.append(
-                f"Le patient semble mentionner « {stem}… », mais la note le nie."
-            )
-        if p_den and not p_aff and n_aff and not n_den:
-            warnings.append(
-                f"Le patient semble nier « {stem}… », mais la note l'affirme."
-            )
-    unknown = numbers_in(note) - numbers_in(dialogue)
-    if unknown:
-        warnings.append(
-            "Chiffres de la note absents du dialogue : "
-            + ", ".join(sorted(unknown)) + " (à vérifier)."
-        )
-    return warnings
+# ============================ Signal textuel indépendant ============================
+def source_attention(dialogue: str) -> str:
+    """Repère quelques déclarations explicites, sans modifier les scores du modèle."""
+    patient, found = extract_patient_text(dialogue)
+    if found and has_explicit_critical_statement(patient):
+        return ("\n\n**Repère textuel distinct de RoBERTa :** une déclaration explicite "
+                "liée aux idées suicidaires ou à l'automutilation a été reconnue dans les "
+                "propos du patient. Relis son contexte (y compris le moment et les négations). "
+                "Ce contrôle limité n'est pas une évaluation clinique.")
+    return ""
 
 
 # ============================ Inférence de la note et du risque ============================
@@ -294,6 +228,7 @@ def analyse_dialogue(dialogue: str, header: str):
     if header not in SECTIONS:
         error = "Erreur : section de note inconnue."
         return error, "", error, None
+    source_md = source_attention(dialogue)
     try:
         assert NOTE_MODEL is not None and NOTE_TOKENIZER is not None
         assert RISK_MODEL is not None and RISK_TOKENIZER is not None
@@ -305,8 +240,13 @@ def analyse_dialogue(dialogue: str, header: str):
             + dialogue
         )
         note_inputs = NOTE_TOKENIZER(
-            prompt, return_tensors="pt", truncation=True, max_length=512
-        ).to(DEVICE)
+            prompt, return_tensors="pt", truncation=False
+        )
+        if note_inputs["input_ids"].shape[-1] > 512:
+            message = ("Le dialogue dépasse la limite de tokens du modèle de note. "
+                       "Réduis-le à un extrait pertinent ; aucune note n'a été générée.")
+            return message, "", "Estimation non effectuée." + source_md, None
+        note_inputs = note_inputs.to(DEVICE)
         with torch.inference_mode():
             note_ids = NOTE_MODEL.generate(
                 **note_inputs,
@@ -318,48 +258,27 @@ def analyse_dialogue(dialogue: str, header: str):
         if not note:
             note = "Aucune section n'a pu être générée."
 
-        warnings = check_consistency(dialogue, note)
-        if warnings:
-            checks_md = (
-                "⚠️ **Points à vérifier dans la note :**\n"
-                + "\n".join("- " + w for w in warnings)
-            )
-        else:
-            checks_md = (
-                "✅ Les vérifications automatiques simples ne détectent aucune "
-                "incohérence. **Cela ne garantit pas que la note est exacte : "
-                "relis-la avant de la valider.**"
-            )
+        checks_md = review_note(dialogue, note, header)
 
-        patient_text, only_patient = extract_patient_text(dialogue)
-        n_words = len(patient_text.split())
-        if n_words < MIN_PATIENT_WORDS:
-            risk_md = (
-                "### ⚪ Estimation non effectuée\n"
-                "Le texte du patient est trop court (moins de "
-                + str(MIN_PATIENT_WORDS)
-                + " mots) pour que l'estimation soit fiable. Elle n'est donc pas calculée.\n\n"
-                "*Seuil de 15 mots : choix heuristique issu d'observations sur des consultations "
-                "simulées.*"
-            )
-            return note, checks_md, risk_md, None
-        # Le risque est calculé sur les 128 premiers tokens des répliques du patient.
-        risk_inputs = RISK_TOKENIZER(
-            patient_text, return_tensors="pt", truncation=True, max_length=128
-        ).to(DEVICE)
-        with torch.inference_mode():
-            logits = RISK_MODEL(**risk_inputs).logits[0]
-            probabilities = torch.softmax(logits, dim=-1).detach().cpu().tolist()
-        if len(probabilities) != 3:
-            return note, checks_md, "Erreur : le modèle de risque ne renvoie pas 3 classes.", None
-
-        predicted = int(np.argmax(probabilities))
-        scores = {RISK_LABELS[i]: float(p) for i, p in enumerate(probabilities)}
-        if only_patient:
-            source = "Analyse basée sur les propos du patient."
-        else:
-            source = ("⚠️ Aucune ligne « Patient: » trouvée : le dialogue complet a "
-                      "été analysé, ce qui rend l'estimation moins fiable.")
+        prediction = predict_risk(dialogue, RISK_TOKENIZER, RISK_MODEL, DEVICE)
+        if prediction.reason is not None:
+            reasons = {
+                "unattributed": ("Identifie les répliques avec « Patient: » ou « Client: ». "
+                                 "Les propos du thérapeute ne sont pas classés."),
+                "too_short": ("Le texte du patient est trop court (moins de "
+                              + str(MIN_PATIENT_WORDS) + " mots) pour ce protocole. "
+                              "Aucune estimation n'est calculée. Seuil heuristique, non validé cliniquement."),
+                "too_long": ("Les propos du patient dépassent la limite du modèle. "
+                             "Le texte n'a pas été tronqué ni classé."),
+                "invalid_scores": "Le classifieur ne renvoie pas les trois scores attendus.",
+            }
+            return note, checks_md, ("### ⚪ Estimation non effectuée\n"
+                                     + reasons.get(prediction.reason, "Résultat indisponible.")
+                                     + source_md), None
+        assert prediction.scores is not None and prediction.predicted is not None
+        predicted = prediction.predicted
+        scores = {RISK_LABELS[i]: p for i, p in enumerate(prediction.scores)}
+        source = "Analyse basée sur les propos explicitement attribués au patient."
         risk_md = (
             "### " + RISK_ICON[predicted] + " Le texte du patient ressemble à la "
             "catégorie : " + RISK_LABELS[predicted] + "\n"
@@ -368,11 +287,12 @@ def analyse_dialogue(dialogue: str, header: str):
             "*Il s'agit d'une ressemblance statistique avec des publications en ligne, "
             "pas d'une évaluation de la personne. Elle n'a pas été validée "
             "cliniquement et ne remplace pas l'évaluation du thérapeute.*"
+            + source_md
         )
         return note, checks_md, risk_md, scores
     except Exception as error:
         message = f"Erreur pendant l'analyse : {error}"
-        return message, "", message, None
+        return message, "", message + source_md, None
 
 
 # ============================ Chargement au démarrage ============================
@@ -422,6 +342,7 @@ def build_interface() -> gr.Blocks:
             lines=8,
             interactive=True,
         )
+        review_button = gr.Button("Revérifier le brouillon courant")
         checks_output = gr.Markdown()
         with gr.Accordion(
             "Signal d'attention (expérimental, non validé cliniquement)",
@@ -449,7 +370,22 @@ def build_interface() -> gr.Blocks:
             outputs=[dialogue, status, audio],
         )
         undo_button.click(undo_last_reply, inputs=dialogue, outputs=[dialogue, status])
-        clear_button.click(lambda: ("", "Dialogue effacé."), outputs=[dialogue, status])
+        clear_button.click(
+            lambda: ("", "Dialogue et résultats effacés.", None, "", "", "", None),
+            outputs=[dialogue, status, audio, note_output, checks_output, risk_summary, risk_scores],
+        )
+        review_button.click(
+            review_note, inputs=[dialogue, note_output, section], outputs=checks_output,
+        )
+        note_output.input(
+            review_note, inputs=[dialogue, note_output, section], outputs=checks_output,
+        )
+        # A changed dialogue or section makes the old note and signal obsolete.
+        for field in (dialogue, section):
+            field.change(
+                lambda: ("", "", "", None),
+                outputs=[note_output, checks_output, risk_summary, risk_scores],
+            )
         analyse_button.click(
             analyse_dialogue,
             inputs=[dialogue, section],
